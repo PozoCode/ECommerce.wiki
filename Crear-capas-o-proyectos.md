@@ -41,5 +41,26 @@ Debemos abrir el "ApplicationDbContext" y realizar la modificación del NameSpac
 Finalmente podemos eliminar las migraciones y nuestro proyecto "AccesoDatos" quedaría de la siguiente manera.
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/222509e6-6a8b-48ca-8798-ff71163acb76)
 
+## 3. Preparar Proyecto Modelos
+Debemos agregar la carpeta "ViewModels" dentro del proyecto "Modelos".
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/ea8e72fe-ffd3-483a-b74a-d9ed401db6d0)
+
+Debemos mover el archivo "ErrorViewModel" ubicado en la carpeta Models del proyecto principal a la carpeta "ErrorViewModel" y quedará de la siguiente manera.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/ad5e0a04-e254-4eaf-96b5-72700e5344d6)
+
+Finalmente, no debemos olvidar que debemos cambiar el "NameSpace" del archivo "ErrorViewModel".
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/ad325503-7fa7-440a-9a14-00a48f64a05f)
+
+## 4. Preparar Proyecto Utilidades
+Debemos agregar una clase publica estática donde estarán las denominaciones estáticas.
+Para agregar la clase "DS", debemos pulsar clic derecho sobre el proyecto Utilidades y seguir los siguientes pasos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/cf1ee7ff-d657-4769-b5de-6106e2eb0151)
+
+En la pantalla que aparece, debemos nombrar la clase cómo "DS" y pulsamos en "Agregar".
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/42fe97a2-b038-42e1-b16f-b0bc05621823)
+
+Realizamos la modificación del DS para que sea pública y estática.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/b2cfcf2c-0a17-4825-916b-1ba251a46af8)
+
 
 
