@@ -62,5 +62,51 @@ En la pantalla que aparece, debemos nombrar la clase cómo "DS" y pulsamos en "A
 Realizamos la modificación del DS para que sea pública y estática.
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/b2cfcf2c-0a17-4825-916b-1ba251a46af8)
 
+## 5. Agregar referencias
+### 5.1. Referencias del proyecto ECommerce
+Debemos pulsar clic derecho sobre el proyecto Ecommerce.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/9662cfb5-b957-4d04-9dae-5483e1470a39)
+
+Ahora debemos realizar los siguientes pasos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/5fe87d38-02da-492f-b832-8f90e8f32bbb)
+
+En la pantalla agregaremos las 3 referencias.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/be6eb0a5-816f-4667-98e7-29c502980c4a)
+
+### 5.2. Referencias del proyecto AccesoDatos
+Debemos pulsar clic derecho sobre el proyecto AccesoDatos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/eb26649a-446d-48a0-aca5-8cf49fc870db)
+
+Ahora debemos realizar los siguientes pasos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/447a1131-92de-4c4c-a20e-0b6a2146e158)
+
+En la pantalla agregaremos las 2 referencias.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/56b14830-115b-4194-9197-0a2edb313f4e)
+
+## 5. Agregar referencias
+### 5.3. Referencias del proyecto Modelos
+Debemos pulsar clic derecho sobre el proyecto Modelos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/9c6073b6-ebd2-4766-b89b-2cb0e5882b5e)
+
+Ahora debemos realizar los siguientes pasos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/e356bdf1-7e69-4778-ba71-f86dfd825050)
+
+En la pantalla agregaremos la referencia.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/50b8138f-ea17-4dd7-b6d5-0ee2d08699d3)
+
+***
+Lo que hicimos en el paso 5 es agregar referencias e indicar las dependencias, es así que.
+ECommerce depende de los proyectos AccesoDatos, Modelos y Utilidades.
+AccesoDatos depende de los proyectos Modelos y Utilidades.
+Modelos depende sólo de Utilidades.
+Utilidades no depende de nadie.
+***
+
+
+
+
+
+
+
 
 
