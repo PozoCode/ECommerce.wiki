@@ -83,7 +83,6 @@ Ahora debemos realizar los siguientes pasos.
 En la pantalla agregaremos las 2 referencias.
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/56b14830-115b-4194-9197-0a2edb313f4e)
 
-## 5. Agregar referencias
 ### 5.3. Referencias del proyecto Modelos
 Debemos pulsar clic derecho sobre el proyecto Modelos.
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/9c6073b6-ebd2-4766-b89b-2cb0e5882b5e)
