@@ -101,11 +101,33 @@ Modelos depende sólo de Utilidades.
 Utilidades no depende de nadie.
 ***
 
+## 6. Solucionar los errores que tenemos tras la preparación del proyecto
+Debemos hacer doble clic sobre cada error que tenemos, de esta forma Visual Studio nos llevará hasta el punto del error.
+Por ejemplo, podemos ver que el error se da porque hace referencia al directorio o proyecto en la estructura antigua.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/44c3b5d5-1dfb-45b6-b1fa-1caee09f8c04)
+
+Si actualizamos tal cómo se muestra en la imagen anterior, veremos que los errores relacionados a ese tema desapareceran.
+
+Notaremos que a medida que tratamos los errores, Visual Studio nos dará recomendaciones.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/0e4c898c-272d-4b0f-b95d-2456b916e96e)
+
+Debemos hacer estos mismos pasos hasta quitar todos los errores.
+
+Cuando quitemos todos los errores, debemos ubicarnos en la solución y pulsar clic derecho.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/5325ada6-bf6c-406f-a987-c16bd14bf8d9)
+
+Debemos pulsar en la opción "Recompilar Solución", esto hará que todos los errores que aún no corregimos se muestren.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/aa0ce3ac-d8bc-4afa-a0af-00b03fd869de)
+
+Uno de los errores se dará en los "_ViewImports" y debemos actualizar los namespaces.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/e83be27b-8132-4ac1-b3af-93b156eddca0)
+
+Debemos recompilar la solución e ir subsanando los errores encontrados.
 
 
+***
+Si al pulsar doble clic en el error no nos dirige a la página del error, podemos ver la ruta e identificarla.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/79ab5abc-c889-49cf-a2c0-bccf46794940)
 
-
-
-
-
-
+Algunos errores podrían ser poco descriptivos y podrían tratarse de agregar using
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/506652fa-2568-4ea7-bd3f-98889ae5cedc)
