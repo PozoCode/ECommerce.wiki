@@ -58,5 +58,29 @@ Ahora sólo queda agregar la referencia correcta del archivo "_Layout".
 Si volvemos a cargar la aplicación, notaremos que se visualiza de forma correcta ahora.
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/d6ddef5b-2312-4f33-8e8e-706edd1a5c6e)
 
+## 2. Agregar y preparar área admin
+## 1.1. Agregar
+Para agregar una nueva área, debemos pulsar clic derecho sobre la carpeta.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/33cfef7a-a32a-4d09-a8bc-dfbda98d78a9)
+
+Luego debemos seguir los siguientes pasos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/bc186ec0-8fa2-443e-bbe2-09280bf3526b)
+
+En el siguiente cuadro debemos seleccionar "Área de MVC".
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/ddba362e-9fd1-49b0-9aa5-2534692d9fcc)
+
+Finalmente indicamos el nombre.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/8644aaa8-a5af-441e-ad17-46ae48526725)
+
+Si todo ha marchado bien, notaremos que ya tenemos nuestra nueva área.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/bdac03cd-caaa-412c-a70b-c7f1360cc038)
+
+## 2.2. Preparar
+Cómo ya configuramos el proyecto en capaz, los modelos y el acceso a datos se encuentran en proyectos separados, por lo tanto no es necesario tener la carpeta Models y Data en la área creada, por tanto, procederemos a eliminarlos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/9a2292e2-20f8-40ac-ac16-519b4935e444)
+
+Ahora quedaría configurar las vistas, tal cómo lo hicimos con el área de Inventario, procederemos a llevarnos los archivos para contar con los header y footer.
+El proyecto debería quedar con la siguiente estructura.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/d562b6e6-8e1f-451e-86d7-0fde6b55531a)
 
 
