@@ -55,6 +55,8 @@ Tras copiar ambos archivos tendremos el proyecto de la siguiente manera.
 Ahora sólo queda agregar la referencia correcta del archivo "_Layout".
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/556021f6-c015-4539-a697-bc383a4221d9)
 
+Si volvemos a cargar la aplicación, notaremos que se visualiza de forma correcta ahora.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/d6ddef5b-2312-4f33-8e8e-706edd1a5c6e)
 
 
 
