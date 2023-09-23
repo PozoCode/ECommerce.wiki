@@ -98,4 +98,13 @@ public class NegocioConfiguracion : IEntityTypeConfiguration<NegocioModel>
 ```
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/01bbd102-a967-4c93-815d-79270009ba7e)
 
+Cómo último paso nos queda agregar una configuración, si ahora mismo nosotros realizamos la migración, en base de datos se tomará NegocioModel cómo nombre de la tabla, lo que queremos es que sólo se llame "Negocio", esta configuración la realizaremos en el "ApplicationDbContext" dentro de la configuración de Fluent.
+
+`builder.Entity<NegocioModel>().ToTable("Negocio");`
+
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/cba601e5-eb55-46a6-9620-3b7726090a3b)
+
 Ahora estamos listos para realizar la migración.
+
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/0d8227ce-cf1d-46ca-9c26-6df91e3b0838)
+
