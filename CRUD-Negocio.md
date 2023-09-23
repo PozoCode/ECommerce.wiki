@@ -115,4 +115,37 @@ Dejamos un código de ejemplo para pintar los datos de la tabla Negocio.
 Si ejecutamos el proyecto y nos dirigimos hasta la pantalla de Negocio, veremos que ya contamos con los datos de la tabla Negocios en pantalla.
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/04c40c81-75e1-4ac9-99a9-61691e8149ae)
 
+## 4. Agregar librerías de terceros
+## 4.1. Datatables
+Esta librería nos permitirá trabajar con nuestras tablas y las visualizaciones.
+[DataTables](https://datatables.net/)
+
+Para agregar la librería al proyecto debemos ingresar a la siguiente url [Manual](https://datatables.net/manual/installation)
+Dentro del enlace encontraremos dos url.
+
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/4f5dec40-37d8-4d08-8271-25872394091f)
+
+Ambas debemos copiarlas en el archivo Layout.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/7a4c2756-c9fc-40ec-a75f-55bdb6eadbb0)
+
+## 4.2. Sweetalert
+Nos permitirá trabajar con alertas o notificaciones en la pantalla.
+[Sweetalert](https://sweetalert.js.org/)
+
+Para su implementación debemos acceder a la siguiente URL [Manual](https://sweetalert.js.org/guides/).
+
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/f4ab461b-3f40-4096-900d-e3ddf6055849)
+
+## 4.3. Toastr
+Es otra librería que nos permitirá mostrar mensajes de notificaciones para confirmar operaciones, etc.
+[Toastr](https://cdnjs.com/libraries/toastr.js)
+
+Para su implementación debemos ingresar a la siguiente URL: [Toast](https://cdnjs.com/libraries/toastr.js/latest)
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/e3bfd2fe-84db-44f8-a969-5bb1e9c3eeed)
+
+## 4.4. Bootrstrao Icons
+Nos permite utilizar una cantidad enorme de iconos que harán de nuestra interfaz más amigable.
+Debemos ingresar a la URL [Icons](https://icons.getbootstrap.com/#install)
+
+
 
