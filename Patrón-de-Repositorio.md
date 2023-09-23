@@ -158,4 +158,78 @@ public class Repositorio<T> : IRepositorio<T> where T : class
 Finalmente tendremos toda la configuración de repositorio realizada para el proyecto.
 ![image](https://github.com/PozoCode/ECommerce/assets/35204280/06ad8ade-a7dc-46ec-b0dc-f58bf3b07fe9)
 
+## 3. Agregar repositorios para un modelo en particular
+Ahora que tenemos los métodos comunes para trabajar, crearemos un repositorio para nuestro primer modelo "Negocio".
+Primero crearemos la interfaz, estos archivos están siempre en la carpeta "IRepositorio".
+Creamos el "INegocioRepositorio" que tendrán un método para actualizar (este método es individual para cada modelo, es por ello que no está agregado en los genéricos.)
+
+```csharp
+public interface INegocioRepositorio : IRepositorio<NegocioModel>
+{
+	// Aquí van los métodos que necesitan ser tratados de forma individual para cada modelo
+
+	void Update(NegocioModel model);
+}
+```
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/3e4ace08-ade0-451c-844c-0fb9c9d81662)
+
+## 4. Agregar la unidad de trabajo (unit of work)
+## 4.1. Agregar interface
+
+Debemos crear una interfaz llamada "IUnidadTrabajo" dentro de IRepositorio.
+
+```csharp
+public interface IUnidadTrabajo : IDisposable
+{
+
+	// Añadiremos los repositorios añadidos para cada modelo
+
+	INegocioRepositorio Negocio { get; }
+
+	Task Save();
+}
+```
+
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/22fd7519-46d9-4c49-bcf2-9312164a84fa)
+
+## 4.2. Agregar clase
+En el directorio "Repositorios" del proyecto "AccesoDatos" debemos agregar una clase llamada "UnidadTrabajo".
+
+```csharp
+public class UnidadTrabajo : IUnidadTrabajo
+{
+	private readonly ApplicationDbContext _context;
+
+	// Listaremos todos los IRepositorio que agregaremos para los modelos
+	public INegocioRepositorio Negocio { get; private set; }
+
+	public UnidadTrabajo(ApplicationDbContext context)
+	{
+		_context = context;
+		Negocio = new NegocioRepositorio(_context);
+		
+	}
+
+	public void Dispose()
+	{
+		_context.Dispose();
+	}
+
+	public async Task Save()
+	{
+		await _context.SaveChangesAsync();
+	}
+}
+```
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/53fdb062-bfaa-4256-b5bf-b6c79edc2011)
+
+## 4.3. Configurar Unidad de Trabajo
+Configuramos la UnidadTrabajo para que sea un servicio y pueda ser invocado desde cualquier controlador.
+
+Debemos añadir la siguiente configuración al "Program.cs".
+
+`builder.Services.AddScoped<IUnidadTrabajo, UnidadTrabajo>();`
+
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/b1fd016e-8a0e-47aa-ac2c-20d58055de99)
+
 
