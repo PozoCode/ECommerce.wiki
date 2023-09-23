@@ -113,7 +113,7 @@ Dejamos un código de ejemplo para pintar los datos de la tabla Negocio.
 </div>
 ```
 
-
-
+Si ejecutamos el proyecto y nos dirigimos hasta la pantalla de Negocio, veremos que ya contamos con los datos de la tabla Negocios en pantalla.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/04c40c81-75e1-4ac9-99a9-61691e8149ae)
 
 
