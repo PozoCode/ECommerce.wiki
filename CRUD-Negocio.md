@@ -16,7 +16,7 @@ Ahora indicamos el nombre "NegocioController" y procedemos a crearlo.
 El controlador debe contener siempre el área en el que estamos.
 También llamaremos a las configuraciones que realizamos de la unidad de trabajo.
 
-```csharp
+```csharp start_from=1
 [Area("Admin")]
 public class NegocioController : Controller
 {
@@ -146,6 +146,174 @@ Para su implementación debemos ingresar a la siguiente URL: [Toast](https://cdn
 ## 4.4. Bootrstrao Icons
 Nos permite utilizar una cantidad enorme de iconos que harán de nuestra interfaz más amigable.
 Debemos ingresar a la URL [Icons](https://icons.getbootstrap.com/#install)
+
+## 5. Implementar datatable a Lista de negocios
+Debemos abrir el archivo que contiene los javascript.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/f5ec85d0-cf14-4bf9-9b6d-f45253a9a8c2)
+
+Agregaremos un método que nos permitirá filtrar nuestras tablas
+```javascript
+function FilterTable(tabla) {
+    $(document).ready(function () {
+        //Llamar a datatable
+        $(tabla).DataTable({
+            language: {
+                "decimal": "",
+                "emptyTable": "No hay información",
+                "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
+                "infoEmpty": "Mostrando 0 to 0 of 0 Entradas",
+                "infoFiltered": "(Filtrado de _MAX_ total entradas)",
+                "infoPostFix": "",
+                "thousands": ",",
+                "lengthMenu": "Mostrar _MENU_ Entradas",
+                "loadingRecords": "Cargando...",
+                "processing": "Procesando...",
+                "search": "Buscar:",
+                "zeroRecords": "Sin resultados encontrados",
+                "paginate": {
+                    "first": "Primero",
+                    "last": "Ultimo",
+                    "next": "Siguiente",
+                    "previous": "Anterior"
+                }
+            },
+        });
+    });
+};
+```
+
+Esta función llama a la librería datable que agregamos en el paso previo y recibe cómo parametro un identificador de tabla.
+
+## 5.1. Llamar al js para tener los filtros en nuestra tabla de lista de negocios.
+Modificamos el html que tenemos para mostrar nuestro listado de negocios.
+
+```csharp
+@model IEnumerable<NegocioModel>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card border mt-2">
+            <div class="card-header">
+                <h3><strong>Lista de negocios</strong></h3>
+            </div>
+        </div>
+        <div class="container-fluid mt-2">
+            <div class="row justify-content-end">
+                <div class="col-auto">
+                    <a asp-action="Upsert" class="btn btn-primary"><i class="bi bi-bag-plus-fill"></i> Agregar Negocio</a>
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-success" title="Exportar a Excel" id="btnExport" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <i class="bi bi-filetype-csv"></i>
+                    </button>
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-danger" title="Exportar a PDF" id="btnExportPDF" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                @if (Model.Count() > 0)
+                {
+                    <table class="table table-striped" id="NegociosTable" width="100%" cellspacing="0">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var negocio in Model)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(m => negocio.NegocioId)</td>
+                                    <td>@Html.DisplayFor(m => negocio.Nombre)</td>
+                                    <td>@Html.DisplayFor(m => negocio.Descripcion)</td>
+                                    <td>@Html.DisplayFor(m => negocio.Estado)</td>
+                                    <td>
+                                        <a class="btn btn-warning" title="Editar" asp-action="Upsert" asp-route-id="@negocio.NegocioId"><i class="bi bi-pencil-square"></i></a>
+                                        <a class="btn btn-success" title="Ver detalle" asp-action="Detail" asp-route-id="@negocio.NegocioId"><i class="bi bi-eye"></i></a>
+                                        <a class="btn btn-danger" title="Eliminar" asp-action="Delete" asp-route-id="@negocio.NegocioId"><i class="bi bi-trash"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>No hay registros</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script>
+        new FilterTable('#NegociosTable');
+    </script>
+}
+```
+Vemos que al final, tenemos una seccion llamada "scripts", en este apartado haremos una invocación al js agregado para los datatable y enviaremos el parametro del la tabla de negocios.
+
+Ahora nuestra pantalla de lista ne negocio tendrá un conjunto de botones que nos permitirán filtrar, paginar y ordenar nuestros datos.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/5c81e632-11e4-4e43-bc95-1df274cf544c)
+
+***
+
+## 6. Método Upsert
+Para poder añadir y actualizar registros haremos uso de un sólo método y pantalla, este será el upsert.
+
+> ACTUALIZA(Update): Si aún no contamos con un registro con el id enviado al método.
+
+> CREA(Insert): Si no envuamos un id al método.
+
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/7ac7fe22-6dcd-4035-aa64-3399822182fa)
+
+## 6.1. Añadir método Upsert
+Dentro de nuestro controlador Negocio, agregaremos el método Upsert, esté método tendrá cómo parámetro opcional el id. Este id nos servirá para identificar si realizaremos una creación o una actualización.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/ee4a2b55-fe3d-4344-b848-7ac355772751)
+
+```csharp
+public async Task<IActionResult> Upsert(int? id)
+{
+	NegocioModel negocio = new NegocioModel();
+
+	if(id == null)
+	{
+		// Creamos negocio
+		negocio.Estado = true;
+		return View(negocio);
+	}
+
+	// Actualizamos negocio
+	negocio = await _unidadTrabajo.Negocio.Get(id.GetValueOrDefault());
+
+	if(negocio == null)
+	{
+		return NotFound();
+	}
+	return View(negocio);
+}
+```
+Finalmente, será necesario agregar la vista Upsert.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/4fab6142-d258-4e3e-8e37-51c70271b098)
+
+Si compilamos el aplicativo, notaremos que tanto cómo la opción "Crear nuevo negocio" y los botones de "Editar" llaman al método Upsert.
+![image](https://github.com/PozoCode/ECommerce/assets/35204280/f99c9d71-f30e-4199-8dd3-f4177bbd6718)
 
 
 
